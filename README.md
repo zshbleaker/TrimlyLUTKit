@@ -4,9 +4,9 @@ A Swift library that applies a 3D lookup table, from a `.cube` file or from
 numbers, to pictures and video on Apple platforms. It handles the colour around
 the lookup: what the table is fed, what its output means, SDR, HLG and PQ. A
 still, a preview and an export follow the same rules. It is built on Core Image
-and AVFoundation. It shares video colour and render contexts with the
-`TrimlyMediaKit` product of [Trimly360Kit](https://github.com/zshbleaker/Trimly360Kit).
-The stitching engine is a separate product.
+and AVFoundation. It shares video colour and render contexts with
+[TrimlyMediaKit](https://github.com/zshbleaker/TrimlyMediaKit), the same package
+that [Trimly360Kit](https://github.com/zshbleaker/Trimly360Kit) is built on.
 
 [`Examples/LUTViewer`](Examples/LUTViewer/README.md) is a small app for macOS
 and iOS that shows it.
@@ -24,13 +24,13 @@ With SwiftPM, in `Package.swift`:
 ```swift
 platforms: [.macOS(.v26), .iOS(.v26)],  // and .tvOS(.v26), .visionOS(.v26)
 dependencies: [
-    .package(url: "https://github.com/zshbleaker/Trimly360Kit", from: "2.0.0"),
-    .package(url: "https://github.com/zshbleaker/TrimlyLUTKit", from: "2.0.0"),
+    .package(url: "https://github.com/zshbleaker/TrimlyMediaKit", from: "1.0.0"),
+    .package(url: "https://github.com/zshbleaker/TrimlyLUTKit", from: "2.0.1"),
 ],
 targets: [
     .target(name: "MyTarget", dependencies: [
         .product(name: "TrimlyLUTKit", package: "TrimlyLUTKit"),
-        .product(name: "TrimlyMediaKit", package: "Trimly360Kit"),
+        .product(name: "TrimlyMediaKit", package: "TrimlyMediaKit"),
     ]),
 ]
 ```

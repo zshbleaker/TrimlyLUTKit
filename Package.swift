@@ -9,8 +9,8 @@ let swiftSettings: [SwiftSetting] = [
     .enableUpcomingFeature("MemberImportVisibility"),
 ]
 
-// Only the media product is needed. Grading never links the 360 renderer.
-let media = Target.Dependency.product(name: "TrimlyMediaKit", package: "Trimly360Kit")
+// Only the media package is needed, for the colour of a video and the shared context.
+let media = Target.Dependency.product(name: "TrimlyMediaKit", package: "TrimlyMediaKit")
 
 let package = Package(
     name: "TrimlyLUTKit",
@@ -20,7 +20,7 @@ let package = Package(
         // and its other frameworks share, so that every type exists once.
         .library(name: "TrimlyLUTKit", type: .dynamic, targets: ["TrimlyLUTKit"]),
     ],
-    dependencies: [.package(url: "https://github.com/zshbleaker/Trimly360Kit", from: "2.0.0")],
+    dependencies: [.package(url: "https://github.com/zshbleaker/TrimlyMediaKit", from: "1.0.0")],
     targets: [
         .target(name: "TrimlyLUTKit", dependencies: [media], swiftSettings: swiftSettings),
         .testTarget(name: "TrimlyLUTKitTests", dependencies: ["TrimlyLUTKit", media], swiftSettings: swiftSettings),

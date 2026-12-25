@@ -3,6 +3,21 @@
 All notable changes to this package are described here. It follows
 [Semantic Versioning](https://semver.org).
 
+## [2.0.1] - 2026-12-25
+
+What the same file gives now:
+
+- Colour plans, grades and rendered pictures: unchanged.
+- `VideoColorInfo` and `MediaDynamicRange`, and their stored form: unchanged.
+
+### Changed
+
+- `TrimlyMediaKit` is now a package of its own,
+  [zshbleaker/TrimlyMediaKit](https://github.com/zshbleaker/TrimlyMediaKit) 1.0.0,
+  with the sources and the module name it had in Trimly360Kit 2.0.0. This package
+  depends on it, and no longer on Trimly360Kit. Add the new package where you added
+  `TrimlyMediaKit` from Trimly360Kit; the `import` lines do not change.
+
 ## [2.0.0] - 2026-12-25
 
 ### Breaking changes
