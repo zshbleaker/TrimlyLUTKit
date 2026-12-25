@@ -20,6 +20,8 @@ let package = Package(
     targets: [
         .target(name: "TrimlyLUTKit", swiftSettings: swiftSettings),
         .testTarget(name: "TrimlyLUTKitTests", dependencies: ["TrimlyLUTKit"], swiftSettings: swiftSettings),
+        // What a caller outside of the package can do: plain `import` only.
+        .testTarget(name: "PublicAPITests", dependencies: ["TrimlyLUTKit"], swiftSettings: swiftSettings),
     ],
     swiftLanguageModes: [.v6]
 )
