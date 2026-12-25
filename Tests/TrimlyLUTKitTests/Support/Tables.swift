@@ -29,6 +29,12 @@ enum Tables {
         try grid(2) { _, _, _ in (0, 0, 1) }
     }
 
+    /// A table Core Image refuses, so that the lookup fails: it has a size and
+    /// no numbers, which only this module can make.
+    static func unusable() -> LUT {
+        LUT(uncheckedDimension: 2, rgbaFloat32: Data())
+    }
+
     static func grid(
         _ dimension: Int, _ entry: (Float, Float, Float) -> (Float, Float, Float)
     ) throws -> LUT {

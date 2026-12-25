@@ -84,6 +84,19 @@ public nonisolated struct PreparedLUT: Sendable {
         return output
     }
 
+    /// Grades one frame like ``apply(to:deliveredIn:)``, and hands back the
+    /// frame as it was given when that throws: no lookup and no tone map.
+    ///
+    /// For a render where an ungraded frame is better than none, such as a
+    /// preview with filters of your own. Nothing tells you that it happened.
+    /// What comes back is the frame you passed, with any filters you had
+    /// already applied to it.
+    ///
+    /// - Parameters: as for ``apply(to:deliveredIn:)``.
+    public func applyOrPassThrough(to frame: CIImage, deliveredIn frameSpace: CGColorSpace? = nil) -> CIImage {
+        (try? apply(to: frame, deliveredIn: frameSpace)) ?? frame
+    }
+
     /// Grades a still and renders it, tagged and formatted as
     /// ``LUTColorPlan/makeCGImage(from:)`` says.
     ///

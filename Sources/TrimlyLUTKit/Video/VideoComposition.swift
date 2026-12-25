@@ -11,6 +11,19 @@ import AVFoundation
 import CoreImage
 import Foundation
 
+/// What a video composition made by
+/// ``LUT/videoComposition(for:input:output:intensity:onFrameFailure:)`` does
+/// with a frame the table cannot be applied to.
+public nonisolated enum LUTFrameFailure: Sendable, Equatable {
+    /// The frame fails, and the error reaches you from the player item, the
+    /// reader or the export session. Nothing is shown or written ungraded.
+    case failFrame
+    /// The frame is shown or written as the decoder delivered it, without the
+    /// grade, and no error is reported. See
+    /// ``PreparedLUT/applyOrPassThrough(to:deliveredIn:)``.
+    case passThrough
+}
+
 extension LUT {
     /// Makes a video composition that grades every frame of `asset`, for a
     /// player item, an image generator, an asset reader or an export session.
@@ -22,18 +35,24 @@ extension LUT {
     ///     is tagged.
     ///   - intensity: strength within 0…1; see ``blended(intensity:)`` for what
     ///     0 still does.
+    ///   - onFrameFailure: what becomes of a frame that cannot be graded.
+    ///     Choose ``LUTFrameFailure/passThrough`` only where an ungraded frame
+    ///     is better than an error: an export then writes such a frame without
+    ///     saying so.
     /// - Returns: the composition, and the plan with the colour tags, pixel
     ///   format and bit depth an encoder needs. Whether HDR survives an export
     ///   depends on the codec and container you choose.
     /// - Throws: what AVFoundation throws for an asset it cannot compose.
-    ///   Success here does not mean that every frame will render: an error in
-    ///   a frame is passed to AVFoundation, and reaches you as the error of the
-    ///   player item, reader or export session.
+    ///   Success here does not mean that every frame will render: with
+    ///   ``LUTFrameFailure/failFrame`` an error in a frame is passed to
+    ///   AVFoundation, and reaches you as the error of the player item, reader
+    ///   or export session.
     public func videoComposition(
         for asset: AVAsset,
         input: LUTInput = .automatic,
         output: MediaDynamicRange = .sdr,
-        intensity: Double = 1
+        intensity: Double = 1,
+        onFrameFailure: LUTFrameFailure = .failFrame
     ) async throws -> (composition: AVVideoComposition, plan: LUTColorPlan) {
         let grade = prepare(
             source: await VideoColorInfo.load(from: asset),
@@ -42,7 +61,10 @@ extension LUT {
             intensity: intensity
         )
         let composition = try await grade.plan.videoComposition(for: asset) { frame in
-            try grade.apply(to: frame)
+            switch onFrameFailure {
+            case .failFrame: return try grade.apply(to: frame)
+            case .passThrough: return grade.applyOrPassThrough(to: frame)
+            }
         }
         return (composition, grade.plan)
     }
