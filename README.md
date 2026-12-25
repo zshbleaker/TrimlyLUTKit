@@ -22,7 +22,7 @@ With SwiftPM, in `Package.swift`:
 ```swift
 platforms: [.macOS(.v26), .iOS(.v26)],  // and .tvOS(.v26), .visionOS(.v26)
 dependencies: [
-    .package(url: "https://github.com/zshbleaker/TrimlyLUTKit", from: "1.0.0"),
+    .package(url: "https://github.com/zshbleaker/TrimlyLUTKit", from: "1.1.0"),
 ],
 targets: [
     .target(name: "MyTarget", dependencies: [.product(name: "TrimlyLUTKit", package: "TrimlyLUTKit")]),
@@ -98,6 +98,24 @@ The second value returned with the composition is its `LUTColorPlan`. An encoder
 of your own reads `colorProperties`, `pixelFormat` and `isHighBitDepthOutput`
 from it.
 
+A frame the table cannot be applied to fails, and you get the error from the
+player item, the reader or the export session. Where an ungraded frame is better
+than an error, ask for it:
+
+```swift
+/// A player item that shows a frame it cannot grade as it was, instead of failing.
+@MainActor
+func forgivingPlayerItem(for asset: AVURLAsset, lut: LUT) async throws -> AVPlayerItem {
+    let (composition, _) = try await lut.videoComposition(for: asset, onFrameFailure: .passThrough)
+    let item = AVPlayerItem(asset: asset)
+    item.videoComposition = composition
+    return item
+}
+```
+
+Nothing reports such a frame, so an export made this way can hold ungraded
+frames.
+
 ## A pipeline of your own
 
 `prepare` applies the intensity and decides the colour once. `PreparedLUT.apply`
@@ -114,6 +132,19 @@ func mirroredComposition(of asset: AVURLAsset, lut: LUT) async throws -> AVVideo
         let delivered = frame.colorSpace
         let mirrored = frame.oriented(.upMirrored)
         return try grade.apply(to: mirrored, deliveredIn: delivered)
+    }
+}
+```
+
+`applyOrPassThrough` is the same choice for a handler of your own. It hands back
+the frame you gave it when the grade cannot be applied:
+
+```swift
+/// Mirrors the picture and grades it; a frame it cannot grade is only mirrored.
+func forgivingMirroredComposition(of asset: AVURLAsset, lut: LUT) async throws -> AVVideoComposition {
+    let grade = lut.prepare(source: await VideoColorInfo.load(from: asset))
+    return try await grade.plan.videoComposition(for: asset) { frame in
+        grade.applyOrPassThrough(to: frame.oriented(.upMirrored), deliveredIn: frame.colorSpace)
     }
 }
 ```
@@ -161,7 +192,8 @@ English for logs and names no file; write what people read from the case.
 - **Intensity 0 is no bypass.** The picture still goes through every colour
   conversion, tone mapping included. To leave the colour alone, use no table.
 - **A composition that was made can still fail.** A frame's error reaches you
-  from the player item, the reader or the export session.
+  from the player item, the reader or the export session. With `.passThrough` a
+  frame that cannot be graded is no error, and nothing tells you of it.
 - **Whether HDR survives an export is the encoder's matter**: the preset, codec
   and container you choose.
 - **PQ highlights above about 1600 nits roll off** when mapped to SDR.

@@ -3,6 +3,21 @@
 All notable changes to this package are described here. It follows
 [Semantic Versioning](https://semver.org).
 
+## [1.1.0] - 2026-12-25
+
+### Added
+
+- `LUTFrameFailure`: whether a frame the table cannot be applied to fails
+  (`failFrame`) or is handed on without the grade (`passThrough`).
+- `onFrameFailure:` on `LUT.videoComposition(for:…)`. It is `failFrame` unless
+  you say otherwise, which is what 1.0 did. Calls compile as they did; a
+  reference to the method by its full name, without calling it, now has to
+  include the new label.
+- `PreparedLUT.applyOrPassThrough(to:deliveredIn:)`: `apply`, returning the frame
+  as it was given when the grade cannot be applied.
+
+No source or file gives another picture than in 1.0.1.
+
 ## [1.0.1] - 2026-12-25
 
 ### Fixed
@@ -51,5 +66,6 @@ The first version.
 - iOS, macOS, tvOS or visionOS 26 or later, a Swift 6.2 toolchain or later. Tests
   run on macOS only.
 
+[1.1.0]: https://github.com/zshbleaker/TrimlyLUTKit/releases/tag/1.1.0
 [1.0.1]: https://github.com/zshbleaker/TrimlyLUTKit/releases/tag/1.0.1
 [1.0.0]: https://github.com/zshbleaker/TrimlyLUTKit/releases/tag/1.0.0

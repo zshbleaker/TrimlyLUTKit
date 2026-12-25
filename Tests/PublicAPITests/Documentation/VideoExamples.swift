@@ -30,6 +30,15 @@ func export(_ asset: AVURLAsset, lut: LUT, preset: String, to url: URL) async th
     try await session.export(to: url, as: .mov)
 }
 
+/// A player item that shows a frame it cannot grade as it was, instead of failing.
+@MainActor
+func forgivingPlayerItem(for asset: AVURLAsset, lut: LUT) async throws -> AVPlayerItem {
+    let (composition, _) = try await lut.videoComposition(for: asset, onFrameFailure: .passThrough)
+    let item = AVPlayerItem(asset: asset)
+    item.videoComposition = composition
+    return item
+}
+
 /// Mirrors the picture and grades it.
 func mirroredComposition(of asset: AVURLAsset, lut: LUT) async throws -> AVVideoComposition {
     let source = await VideoColorInfo.load(from: asset)
@@ -40,6 +49,14 @@ func mirroredComposition(of asset: AVURLAsset, lut: LUT) async throws -> AVVideo
         let delivered = frame.colorSpace
         let mirrored = frame.oriented(.upMirrored)
         return try grade.apply(to: mirrored, deliveredIn: delivered)
+    }
+}
+
+/// Mirrors the picture and grades it; a frame it cannot grade is only mirrored.
+func forgivingMirroredComposition(of asset: AVURLAsset, lut: LUT) async throws -> AVVideoComposition {
+    let grade = lut.prepare(source: await VideoColorInfo.load(from: asset))
+    return try await grade.plan.videoComposition(for: asset) { frame in
+        grade.applyOrPassThrough(to: frame.oriented(.upMirrored), deliveredIn: frame.colorSpace)
     }
 }
 
@@ -96,6 +113,22 @@ struct VideoExampleTests {
             // The light half moved to the left, 80 % of the way to its inverse.
             let light = Float(Samples.light) / 255
             #expect(abs(leftCode(frame) - (light + (1 - 2 * light) * 0.8)) < 0.02)
+        }
+    }
+
+    @Test("passing failed frames through leaves good frames graded")
+    func forgiving() async throws {
+        let lut = try Samples.inverting()
+        try await Samples.withMovie { asset in
+            let item = try await forgivingPlayerItem(for: asset, lut: lut)
+            let composition = try #require(item.videoComposition)
+            let frame = try await Samples.firstFrame(of: asset, composition: composition)
+            #expect(abs(leftCode(frame) - inverted) < 0.02)
+
+            let mirrored = try await Samples.firstFrame(
+                of: asset, composition: try await forgivingMirroredComposition(of: asset, lut: lut)
+            )
+            #expect(abs(leftCode(mirrored) - (1 - Float(Samples.light) / 255)) < 0.02)
         }
     }
 
