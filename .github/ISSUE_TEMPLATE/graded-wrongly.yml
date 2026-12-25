@@ -1,0 +1,42 @@
+name: A table or a picture is wrong
+description: A .cube file is not read, or a picture or video is graded wrongly.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not attach a LUT file you have no right to pass on, or footage from
+        a real camera.** This page is public, and footage can carry serial
+        numbers, times and GPS positions. Make a small table with invented values
+        that shows the same. For a file that crashes or hangs the library, report
+        it privately (see SECURITY.md).
+  - type: textarea
+    id: table
+    attributes:
+      label: Table
+      description: >-
+        The header lines of the `.cube` file and how many rows follow them, or how
+        you built the table.
+      placeholder: LUT_3D_SIZE 33, DOMAIN_MIN 0 0 0, DOMAIN_MAX 1 1 1, 35937 rows
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source and settings
+      description: >-
+        What `VideoColorInfo.load(from:)` returns for a video, or the colour space
+        of the image, and the input, output and intensity you passed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Version of TrimlyLUTKit, platform and system version
+    validations:
+      required: true

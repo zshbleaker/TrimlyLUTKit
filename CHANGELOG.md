@@ -1,0 +1,42 @@
+# Changelog
+
+All notable changes to this package are described here. It follows
+[Semantic Versioning](https://semver.org).
+
+## [Unreleased]
+
+The first version.
+
+### Tables
+
+- `LUT`: a 3D lookup table, loaded from a `.cube` file or from `.cube` text, or
+  made from a grid of RGBA `Float32` values.
+- Tables with an input range of 0 to 1 and at most 128 points to a side, from
+  files of up to 50 MiB. 1D tables and shapers are refused.
+- `blended(intensity:)`: a table at part of its strength.
+- `LUTError`: why a table could not be read or applied, described in English for
+  logs.
+
+### Colour
+
+- `VideoColorInfo`: the colour of a video source, with its bit depth and log
+  encoding.
+- `MediaDynamicRange`: SDR, HLG or PQ.
+- `LUTInput` and `LUTColorPlan`: what a table is given and what its values mean.
+  HDR sources are tone-mapped before an SDR table, a table can write HDR, and the
+  output is tagged accordingly.
+
+### Rendering
+
+- Still images: a `CGImage` graded and tagged with its colour space.
+- Video: an `AVVideoComposition` for preview and export, tagged and with the pixel
+  format its plan calls for.
+- `PreparedLUT`: a table and its plan, to apply to each `CIImage` of a pipeline of
+  your own.
+- A composition with your own step for each frame, a copy of a composition with
+  another render size or other colour tags, and the shared Core Image contexts.
+
+### Requirements
+
+- iOS, macOS, tvOS or visionOS 26 or later, a Swift 6.2 toolchain or later. Tests
+  run on macOS only.
