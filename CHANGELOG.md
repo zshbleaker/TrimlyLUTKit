@@ -30,8 +30,8 @@ The first version.
 ### Rendering
 
 - Still images: a `CGImage` graded and tagged with its colour space.
-- Video: an `AVVideoComposition` for preview and export, tagged and with the pixel
-  format its plan calls for.
+- Video: an `AVVideoComposition` for preview and export, tagged as its plan
+  declares. The plan names the pixel format to give an encoder.
 - `PreparedLUT`: a table and its plan, to apply to each `CIImage` of a pipeline of
   your own.
 - A composition with your own step for each frame, a copy of a composition with

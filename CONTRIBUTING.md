@@ -32,8 +32,9 @@ Test colour with a table that changes the picture, such as one that inverts it o
 one with a single value everywhere. An identity table can undo on the way out an
 encoding mistake it was given on the way in, and then the test passes.
 
-Code in the README has to stand, line for line, in a test under
-`Tests/PublicAPITests`. Change the test and the text together.
+Code in the README, and in the example's, has to stand, line for line, in a test
+under `Tests/PublicAPITests`, and `DocumentationTests` compares them. Change the
+test and the text together.
 
 ## Rules that must not be lost
 
@@ -63,7 +64,7 @@ and other geometry must resample light, not encoded values.
 
 **Stored encodings stay.** Callers keep `VideoColorInfo` and `MediaDynamicRange`
 in their own files. Keys and raw values do not change, and an older record keeps
-decoding.
+decoding. `StoredEncodingTests` holds their written form.
 
 **The composition copy is complete.** `AVVideoComposition` is immutable, so
 another render size or other colour tags need a copy, which carries over each
