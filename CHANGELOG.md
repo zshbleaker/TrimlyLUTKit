@@ -3,7 +3,7 @@
 All notable changes to this package are described here. It follows
 [Semantic Versioning](https://semver.org).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-25
 
 The first version.
 
@@ -41,3 +41,5 @@ The first version.
 
 - iOS, macOS, tvOS or visionOS 26 or later, a Swift 6.2 toolchain or later. Tests
   run on macOS only.
+
+[1.0.0]: https://github.com/zshbleaker/TrimlyLUTKit/releases/tag/1.0.0
