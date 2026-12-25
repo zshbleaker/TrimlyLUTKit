@@ -56,6 +56,17 @@ struct CubeTextTests {
         #expect(Tables.floats(try parse("LUT_3D_SIZE 1\n-0.5 0.5 1.5\n")) == [0, 0.5, 1, 1])
     }
 
+    @Test("infinite values are clamped like any other")
+    func infinity() throws {
+        #expect(Tables.floats(try parse("LUT_3D_SIZE 1\n-inf 0.5 inf\n")) == [0, 0.5, 1, 1])
+    }
+
+    @Test("a value that is not a number reads as 0", arguments: ["nan", "NaN", "-nan"])
+    func notANumber(value: String) throws {
+        let lut = try parse("LUT_3D_SIZE 1\n\(value) 0.5 \(value)\n")
+        #expect(Tables.floats(lut) == [0, 0.5, 0, 1])
+    }
+
     // MARK: - Refused
 
     @Test("another input range is refused with its line", arguments: [

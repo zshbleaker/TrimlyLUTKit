@@ -59,7 +59,8 @@ extension LUT {
     /// black.)
     ///
     /// - Output values are clamped to 0…1, so a table that writes values above
-    ///   white loses them.
+    ///   white loses them. A value that is not a number (`nan`, as some tools
+    ///   write where a logarithm was given a negative number) reads as 0.
     /// - The input range must be 0…1. `DOMAIN_MIN`, `DOMAIN_MAX` and
     ///   `LUT_3D_INPUT_RANGE` are accepted when they say just that.
     /// - A 1D table, or a 1D shaper ahead of a 3D table, is refused.
@@ -158,6 +159,7 @@ extension LUT {
     }
 
     private static func clamp(_ value: Float) -> Float {
-        min(max(value, 0), 1)
+        // `min` and `max` pass a NaN through.
+        value.isNaN ? 0 : min(max(value, 0), 1)
     }
 }

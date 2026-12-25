@@ -169,8 +169,9 @@ English for logs and names no file; write what people read from the case.
 ## What is accepted
 
 - `.cube` text: UTF-8, at most 50 MiB, a `LUT_3D_SIZE` of 1 to 128 and exactly
-  that many rows cubed. Output values are clamped to 0…1. Core Image renders a
-  table of dimension 1 as transparent black.
+  that many rows cubed. Output values are clamped to 0…1, and one that is not a
+  number (`nan`) reads as 0. Core Image renders a table of dimension 1 as
+  transparent black.
 - Numbers: a dimension of 2 to 128, finite values in 0…1, alpha 1.
 - The input range must be 0…1. `DOMAIN_MIN`, `DOMAIN_MAX` and
   `LUT_3D_INPUT_RANGE` may only say that.

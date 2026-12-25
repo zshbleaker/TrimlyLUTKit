@@ -3,6 +3,15 @@
 All notable changes to this package are described here. It follows
 [Semantic Versioning](https://semver.org).
 
+## [1.0.1] - 2026-12-25
+
+### Fixed
+
+- A value that is not a number (`nan`) in a `.cube` file reads as 0. It used to
+  reach the table as it was, although output values are clamped to 0…1. Only
+  files that hold such a value give another picture than before; they load as
+  they did, and infinite values are still clamped to 0 and 1.
+
 ## [1.0.0] - 2026-12-25
 
 The first version.
@@ -42,4 +51,5 @@ The first version.
 - iOS, macOS, tvOS or visionOS 26 or later, a Swift 6.2 toolchain or later. Tests
   run on macOS only.
 
+[1.0.1]: https://github.com/zshbleaker/TrimlyLUTKit/releases/tag/1.0.1
 [1.0.0]: https://github.com/zshbleaker/TrimlyLUTKit/releases/tag/1.0.0
