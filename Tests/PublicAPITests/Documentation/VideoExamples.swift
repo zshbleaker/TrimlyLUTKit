@@ -6,6 +6,7 @@
 //  for word (`DocumentationTests` compares them), and what it gives.
 //
 
+import TrimlyMediaKit
 import AVFoundation
 import CoreImage
 import Testing

@@ -8,6 +8,7 @@
 //  and an export cannot disagree.
 //
 
+import TrimlyMediaKit
 import AVFoundation
 @preconcurrency import CoreFoundation
 import CoreGraphics

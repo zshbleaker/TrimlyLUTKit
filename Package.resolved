@@ -1,0 +1,15 @@
+{
+  "originHash" : "ed8679da5f4ad1d5508fb5ec74121624598d2ee54b1d4345a7b82d81e25fefd1",
+  "pins" : [
+    {
+      "identity" : "trimly360kit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/zshbleaker/Trimly360Kit",
+      "state" : {
+        "revision" : "7811a4bdce7d309c0ce486267411314b597d19d9",
+        "version" : "2.0.0"
+      }
+    }
+  ],
+  "version" : 3
+}

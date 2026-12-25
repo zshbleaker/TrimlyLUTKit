@@ -7,6 +7,7 @@
 //  not forced to SDR.
 //
 
+import TrimlyMediaKit
 import AVFoundation
 import CoreImage
 import Foundation

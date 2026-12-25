@@ -4,7 +4,9 @@ A Swift library that applies a 3D lookup table, from a `.cube` file or from
 numbers, to pictures and video on Apple platforms. It handles the colour around
 the lookup: what the table is fed, what its output means, SDR, HLG and PQ. A
 still, a preview and an export follow the same rules. It is built on Core Image
-and AVFoundation and has no third-party dependencies.
+and AVFoundation. It shares video colour and render contexts with the
+`TrimlyMediaKit` product of [Trimly360Kit](https://github.com/zshbleaker/Trimly360Kit).
+The stitching engine is a separate product.
 
 [`Examples/LUTViewer`](Examples/LUTViewer/README.md) is a small app for macOS
 and iOS that shows it.
@@ -22,14 +24,20 @@ With SwiftPM, in `Package.swift`:
 ```swift
 platforms: [.macOS(.v26), .iOS(.v26)],  // and .tvOS(.v26), .visionOS(.v26)
 dependencies: [
-    .package(url: "https://github.com/zshbleaker/TrimlyLUTKit", from: "1.1.0"),
+    .package(url: "https://github.com/zshbleaker/Trimly360Kit", from: "2.0.0"),
+    .package(url: "https://github.com/zshbleaker/TrimlyLUTKit", from: "2.0.0"),
 ],
 targets: [
-    .target(name: "MyTarget", dependencies: [.product(name: "TrimlyLUTKit", package: "TrimlyLUTKit")]),
+    .target(name: "MyTarget", dependencies: [
+        .product(name: "TrimlyLUTKit", package: "TrimlyLUTKit"),
+        .product(name: "TrimlyMediaKit", package: "Trimly360Kit"),
+    ]),
 ]
 ```
 
-In Xcode: File > Add Package Dependencies, with the same URL.
+In Xcode: File > Add Package Dependencies, with both URLs above. Add
+`TrimlyMediaKit` to targets that use `VideoColorInfo` or `MediaDynamicRange`.
+Use `import TrimlyMediaKit` in those files, including when naming a case such as `.hlg`.
 
 The product is a dynamic library. In an app with extensions, **link it
 everywhere and embed it once**: add the product to every target that imports it,
@@ -37,7 +45,7 @@ and let only the app embed `TrimlyLUTKit.framework`. Extensions find the app's
 copy through their runpath: `@executable_path/../../Frameworks` on iOS,
 `@executable_path/../../../../Frameworks` on macOS.
 
-The examples here need `import AVFoundation`, `import CoreImage` and
+The examples here need `import AVFoundation`, `import CoreImage`, `import TrimlyMediaKit` and
 `import TrimlyLUTKit`.
 
 ## A still

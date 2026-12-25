@@ -5,6 +5,7 @@
 //  What is open, how it is graded, and the calls into the library that grade it.
 //
 
+import TrimlyMediaKit
 import AVFoundation
 import ImageIO
 import Observation

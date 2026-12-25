@@ -6,6 +6,7 @@
 //  graph of their own.
 //
 
+import TrimlyMediaKit
 import CoreImage
 import Foundation
 import Testing

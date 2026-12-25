@@ -9,6 +9,9 @@ let swiftSettings: [SwiftSetting] = [
     .enableUpcomingFeature("MemberImportVisibility"),
 ]
 
+// Only the media product is needed. Grading never links the 360 renderer.
+let media = Target.Dependency.product(name: "TrimlyMediaKit", package: "Trimly360Kit")
+
 let package = Package(
     name: "TrimlyLUTKit",
     platforms: [.iOS(.v26), .macOS(.v26), .tvOS(.v26), .visionOS(.v26)],
@@ -17,11 +20,17 @@ let package = Package(
         // and its other frameworks share, so that every type exists once.
         .library(name: "TrimlyLUTKit", type: .dynamic, targets: ["TrimlyLUTKit"]),
     ],
+    dependencies: [.package(url: "https://github.com/zshbleaker/Trimly360Kit", from: "2.0.0")],
     targets: [
-        .target(name: "TrimlyLUTKit", swiftSettings: swiftSettings),
-        .testTarget(name: "TrimlyLUTKitTests", dependencies: ["TrimlyLUTKit"], swiftSettings: swiftSettings),
+        .target(name: "TrimlyLUTKit", dependencies: [media], swiftSettings: swiftSettings),
+        .testTarget(name: "TrimlyLUTKitTests", dependencies: ["TrimlyLUTKit", media], swiftSettings: swiftSettings),
         // What a caller outside of the package can do: plain `import` only.
-        .testTarget(name: "PublicAPITests", dependencies: ["TrimlyLUTKit"], swiftSettings: swiftSettings),
+        .testTarget(
+            name: "LUTPublicAPITests",
+            dependencies: ["TrimlyLUTKit", media],
+            path: "Tests/PublicAPITests",
+            swiftSettings: swiftSettings
+        ),
     ],
     swiftLanguageModes: [.v6]
 )

@@ -11,6 +11,7 @@
 //  nothing about the filter still running, so these tests render pixels.
 //
 
+import TrimlyMediaKit
 import AVFoundation
 import CoreImage
 import Testing

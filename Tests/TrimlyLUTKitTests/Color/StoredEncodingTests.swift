@@ -6,6 +6,7 @@
 //  change here loses other people's data.
 //
 
+import TrimlyMediaKit
 import Foundation
 import Testing
 @testable import TrimlyLUTKit

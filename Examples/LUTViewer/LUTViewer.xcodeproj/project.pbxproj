@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		C10000000000000000000101 /* TrimlyLUTKit in Frameworks */ = {isa = PBXBuildFile; productRef = C10000000000000000000601 /* TrimlyLUTKit */; };
+		C10000000000000000000103 /* TrimlyMediaKit in Frameworks */ = {isa = PBXBuildFile; productRef = C10000000000000000000602 /* TrimlyMediaKit */; };
 		C10000000000000000000102 /* TrimlyLUTKit in Embed Frameworks */ = {isa = PBXBuildFile; productRef = C10000000000000000000601 /* TrimlyLUTKit */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 /* End PBXBuildFile section */
 
@@ -46,6 +47,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C10000000000000000000101 /* TrimlyLUTKit in Frameworks */,
+				C10000000000000000000103 /* TrimlyMediaKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -93,6 +95,7 @@
 			name = LUTViewer;
 			packageProductDependencies = (
 				C10000000000000000000601 /* TrimlyLUTKit */,
+				C10000000000000000000602 /* TrimlyMediaKit */,
 			);
 			productName = LUTViewer;
 			productReference = C10000000000000000000201 /* LUTViewer.app */;
@@ -118,6 +121,7 @@
 			mainGroup = C10000000000000000000221;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				C10000000000000000000612 /* XCRemoteSwiftPackageReference "Trimly360Kit" */,
 				C10000000000000000000611 /* XCLocalSwiftPackageReference "../.." */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -278,10 +282,23 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		C10000000000000000000612 /* XCRemoteSwiftPackageReference "Trimly360Kit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/zshbleaker/Trimly360Kit";
+			requirement = {kind = upToNextMajorVersion; minimumVersion = 2.0.0; };
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		C10000000000000000000601 /* TrimlyLUTKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = TrimlyLUTKit;
+		};
+		C10000000000000000000602 /* TrimlyMediaKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C10000000000000000000612 /* XCRemoteSwiftPackageReference "Trimly360Kit" */;
+			productName = TrimlyMediaKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

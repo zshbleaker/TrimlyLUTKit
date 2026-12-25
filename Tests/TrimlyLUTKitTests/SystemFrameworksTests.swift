@@ -2,7 +2,7 @@
 //  SystemFrameworksTests.swift
 //  TrimlyLUTKitTests
 //
-//  The library stands on a few system frameworks alone, and on no UI framework.
+//  The library stands on a few system frameworks and TrimlyMediaKit, and on no UI framework.
 //  Read from its sources, as a module that is only there on the machine of
 //  whoever added it would build.
 //
@@ -15,7 +15,7 @@ import Testing
 struct SystemFrameworksTests {
     private static let known: Set<String> = [
         "AVFoundation", "CoreFoundation", "CoreGraphics", "CoreImage", "CoreMedia", "CoreVideo", "Foundation",
-        "Synchronization", "os",
+        "Synchronization", "os", "TrimlyMediaKit",
     ]
 
     @Test("every import of the library is one of these")

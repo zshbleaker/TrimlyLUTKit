@@ -5,6 +5,7 @@
 //  One context per configuration, all of them working in linear light.
 //
 
+import TrimlyMediaKit
 import AVFoundation
 import CoreGraphics
 import CoreImage

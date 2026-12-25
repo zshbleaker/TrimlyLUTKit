@@ -3,6 +3,16 @@
 All notable changes to this package are described here. It follows
 [Semantic Versioning](https://semver.org).
 
+## [2.0.0] - 2026-12-25
+
+### Breaking changes
+
+- Add the TrimlyMediaKit product from Trimly360Kit 2.x for direct use of
+  `VideoColorInfo` and `MediaDynamicRange`. Their stored representation is unchanged.
+- Use `MediaRenderContext` for general Core Image work. The LUT-specific
+  `context(for:memoryTarget:)` extension uses the same cache.
+- The package depends only on the media product and system frameworks.
+
 ## [1.1.0] - 2026-12-25
 
 ### Added
@@ -66,6 +76,7 @@ The first version.
 - iOS, macOS, tvOS or visionOS 26 or later, a Swift 6.2 toolchain or later. Tests
   run on macOS only.
 
+[2.0.0]: https://github.com/zshbleaker/TrimlyLUTKit/releases/tag/2.0.0
 [1.1.0]: https://github.com/zshbleaker/TrimlyLUTKit/releases/tag/1.1.0
 [1.0.1]: https://github.com/zshbleaker/TrimlyLUTKit/releases/tag/1.0.1
 [1.0.0]: https://github.com/zshbleaker/TrimlyLUTKit/releases/tag/1.0.0

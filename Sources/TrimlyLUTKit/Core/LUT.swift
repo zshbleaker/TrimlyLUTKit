@@ -8,6 +8,7 @@
 //  `.cube` file does not say it either.
 //
 
+import TrimlyMediaKit
 import Foundation
 
 /// A 3D lookup table: `dimension³` colours on a grid over the unit cube.

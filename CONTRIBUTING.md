@@ -6,8 +6,8 @@
 Package.swift
 Sources/TrimlyLUTKit/     the library, one target and one dynamic product
   Core/                   the table, the .cube parser, errors
-  Color/                  dynamic ranges, what a source is, the colour plan of a render
-  Rendering/              the lookup, tone mapping, still images, shared Core Image contexts
+  Color/                  tone mapping and the colour plan of a render
+  Rendering/              the lookup, tone mapping, still images, plan-specific context selection
   Video/                  an AVVideoComposition: making one, copying it with other tags or size
 Tests/TrimlyLUTKitTests/  tests that may use @testable
 Tests/PublicAPITests/     what a caller can do with a plain import
@@ -102,7 +102,7 @@ with invented values that shows the same.
 
 - English. File headers say why the file exists. Comments are short and state what
   the code cannot show.
-- Swift 6 language mode, no default actor isolation, no third-party dependencies,
+- Swift 6 language mode, no default actor isolation, only TrimlyMediaKit and system frameworks,
   and no SwiftUI, UIKit, AppKit or Photos.
 - At most 10 Swift files in a directory, and under 1000 lines in a file.
 - No `print`.

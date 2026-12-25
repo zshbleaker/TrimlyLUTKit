@@ -6,6 +6,7 @@
 //  file of anybody's.
 //
 
+import TrimlyMediaKit
 import AVFoundation
 import CoreImage
 import CoreVideo

@@ -15,6 +15,7 @@
 //  tone-mapped for an SDR table and not clipped.
 //
 
+import TrimlyMediaKit
 import CoreGraphics
 import CoreImage
 import Testing

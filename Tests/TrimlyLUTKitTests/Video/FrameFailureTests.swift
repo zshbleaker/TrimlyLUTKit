@@ -6,6 +6,7 @@
 //  changes nothing about a frame it can be applied to.
 //
 
+import TrimlyMediaKit
 import AVFoundation
 import CoreImage
 import Testing

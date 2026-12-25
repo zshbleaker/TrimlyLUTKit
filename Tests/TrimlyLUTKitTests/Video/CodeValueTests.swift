@@ -14,6 +14,7 @@
 //  space the output is tagged with, must be exactly `1 − recorded`.
 //
 
+import TrimlyMediaKit
 import AVFoundation
 import CoreImage
 import Testing

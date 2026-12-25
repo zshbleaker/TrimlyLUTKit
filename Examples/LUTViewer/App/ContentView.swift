@@ -5,6 +5,7 @@
 //  The graded picture or video on top, the settings below it.
 //
 
+import TrimlyMediaKit
 import SwiftUI
 import TrimlyLUTKit
 import UniformTypeIdentifiers

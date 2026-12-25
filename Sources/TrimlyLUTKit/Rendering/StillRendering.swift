@@ -6,6 +6,7 @@
 //  whether the graph is the grade alone or an app's whole developed frame.
 //
 
+import TrimlyMediaKit
 import CoreGraphics
 import CoreImage
 import Foundation

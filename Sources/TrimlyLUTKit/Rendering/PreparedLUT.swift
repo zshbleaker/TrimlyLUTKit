@@ -7,6 +7,7 @@
 //  a composition's frame handler, ends in `apply(to:deliveredIn:)`.
 //
 
+import TrimlyMediaKit
 @preconcurrency import CoreFoundation
 import CoreGraphics
 import CoreImage

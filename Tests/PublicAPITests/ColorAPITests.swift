@@ -6,6 +6,7 @@
 //  library's renders.
 //
 
+import TrimlyMediaKit
 import AVFoundation
 import CoreImage
 import Foundation

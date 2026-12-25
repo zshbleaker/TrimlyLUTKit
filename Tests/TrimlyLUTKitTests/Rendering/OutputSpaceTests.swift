@@ -17,6 +17,7 @@
 //  space must return that code value unchanged.
 //
 
+import TrimlyMediaKit
 import CoreGraphics
 import CoreImage
 import Testing

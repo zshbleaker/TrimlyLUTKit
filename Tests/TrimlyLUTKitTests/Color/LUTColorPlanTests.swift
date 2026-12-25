@@ -7,6 +7,7 @@
 //  Rec. 709 frames are delivered in, not sRGB (see `CodeValueTests`).
 //
 
+import TrimlyMediaKit
 import AVFoundation
 import CoreGraphics
 import CoreMedia
