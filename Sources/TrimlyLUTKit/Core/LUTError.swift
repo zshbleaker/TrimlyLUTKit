@@ -23,7 +23,8 @@ public nonisolated enum LUTError: Error, Equatable, Sendable {
     case notUTF8Text
     /// The text has no `LUT_3D_SIZE` with a number.
     case missingDimension
-    /// The dimension is not within 1…128.
+    /// The dimension is not one a table can have: 2…128 for a table made from
+    /// numbers, 1…128 for the `LUT_3D_SIZE` of a `.cube` text.
     case unsupportedDimension(Int)
     /// The text's rows are not as many as its `LUT_3D_SIZE` asks for.
     case entryCountMismatch(expected: Int, actual: Int)
@@ -56,7 +57,8 @@ extension LUTError: CustomStringConvertible {
         case .missingDimension:
             "no LUT_3D_SIZE"
         case .unsupportedDimension(let dimension):
-            "dimension \(dimension) is outside \(LUT.dimensions.lowerBound)…\(LUT.dimensions.upperBound)"
+            "unsupported dimension \(dimension) (from numbers \(LUT.gridDimensions.lowerBound)…"
+                + "\(LUT.gridDimensions.upperBound), in .cube text from \(LUT.dimensions.lowerBound))"
         case .entryCountMismatch(let expected, let actual):
             "\(actual) entries, expected \(expected)"
         case .unsupportedInputDomain(let line):

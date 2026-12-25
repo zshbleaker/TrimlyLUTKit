@@ -12,7 +12,8 @@ The first version.
 - `LUT`: a 3D lookup table, loaded from a `.cube` file or from `.cube` text, or
   made from a grid of RGBA `Float32` values.
 - Tables with an input range of 0 to 1 and at most 128 points to a side, from
-  files of up to 50 MiB. 1D tables and shapers are refused.
+  files of up to 50 MiB. 1D tables and shapers are refused. A table made from
+  numbers has at least 2 points to a side.
 - `blended(intensity:)`: a table at part of its strength.
 - `LUTError`: why a table could not be read or applied, described in English for
   logs.

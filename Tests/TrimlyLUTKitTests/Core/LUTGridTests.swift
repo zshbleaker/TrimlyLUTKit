@@ -11,14 +11,27 @@ import Testing
 
 @Suite("Tables from numbers")
 struct LUTGridTests {
-    private func entry(_ values: Float...) -> Data { Tables.data(values) }
+    /// The smallest table, 2³, gray with alpha 1 but for one of its floats.
+    private func table(float index: Int? = nil, is value: Float = 0) -> Data {
+        var values = [Float](repeating: 1, count: 32)
+        for entry in 0..<8 { values.replaceSubrange(entry * 4..<entry * 4 + 3, with: [0, 0.5, 1]) }
+        if let index { values[index] = value }
+        return Tables.data(values)
+    }
 
     @Test("a valid table keeps its bytes")
     func valid() throws {
-        let data = entry(0, 0.5, 1, 1)
-        let lut = try LUT(dimension: 1, rgbaFloat32: data)
-        #expect(lut.dimension == 1)
+        let data = table()
+        let lut = try LUT(dimension: 2, rgbaFloat32: data)
+        #expect(lut.dimension == 2)
         #expect(lut.rgbaFloat32 == data)
+    }
+
+    @Test("one point is no grid: Core Image would render it transparent black")
+    func singlePoint() {
+        #expect(throws: LUTError.unsupportedDimension(1)) {
+            try LUT(dimension: 1, rgbaFloat32: Tables.data([0, 0.5, 1, 1]))
+        }
     }
 
     @Test("a slice that starts at an odd offset is read as the same table")
@@ -55,15 +68,15 @@ struct LUTGridTests {
         Float.nan, .infinity, -.infinity, -0.001, 1.001,
     ])
     func component(_ value: Float) {
-        #expect(throws: LUTError.invalidComponent(index: 2)) {
-            try LUT(dimension: 1, rgbaFloat32: entry(0, 0, value, 1))
+        #expect(throws: LUTError.invalidComponent(index: 6)) {
+            try LUT(dimension: 2, rgbaFloat32: table(float: 6, is: value))
         }
     }
 
     @Test("an alpha other than 1", arguments: [Float(0), 0.5, 2, .nan])
     func alpha(_ value: Float) {
-        #expect(throws: LUTError.invalidAlpha(entry: 0)) {
-            try LUT(dimension: 1, rgbaFloat32: entry(0, 0, 0, value))
+        #expect(throws: LUTError.invalidAlpha(entry: 1)) {
+            try LUT(dimension: 2, rgbaFloat32: table(float: 7, is: value))
         }
     }
 }

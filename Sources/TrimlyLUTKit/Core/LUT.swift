@@ -21,8 +21,12 @@ import Foundation
 /// Reading a large file takes noticeable time, so keep the value and use it for
 /// every picture.
 public nonisolated struct LUT: Sendable {
-    /// The dimensions a table may have. `CIColorCube` takes no larger one.
+    /// The dimensions a `.cube` text may declare. `CIColorCube` takes no larger one.
     static let dimensions = 1...128
+
+    /// The dimensions of a table made from numbers. Core Image renders one of
+    /// a single point as transparent black.
+    static let gridDimensions = 2...128
 
     /// The number of grid points on each axis.
     public let dimension: Int
@@ -47,9 +51,9 @@ public nonisolated struct LUT: Sendable {
     /// `.cube` file's is clamped.
     ///
     /// - Parameters:
-    ///   - dimension: grid points on each axis, 1 to 128. Core Image looks up
-    ///     tables from 2; one of dimension 1 is accepted, as in a `.cube` file,
-    ///     but renders transparent black.
+    ///   - dimension: grid points on each axis, 2 to 128. Core Image renders a
+    ///     table of a single point as transparent black, so that one is refused
+    ///     here, although a `.cube` file may declare it.
     ///   - rgbaFloat32: `dimension³` entries laid out as ``rgbaFloat32``
     ///     describes: 16 bytes each, red varying fastest. Every component must
     ///     be finite and within 0…1, and alpha exactly 1.
@@ -59,7 +63,7 @@ public nonisolated struct LUT: Sendable {
     ///   ``LUTError/invalidAlpha(entry:)``.
     public init(dimension: Int, rgbaFloat32: Data) throws {
         // First, so that the product below cannot overflow.
-        guard Self.dimensions.contains(dimension) else {
+        guard Self.gridDimensions.contains(dimension) else {
             throw LUTError.unsupportedDimension(dimension)
         }
         let components = dimension * dimension * dimension * 4
