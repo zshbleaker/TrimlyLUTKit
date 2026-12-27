@@ -33,6 +33,20 @@ extension LUT {
     /// - Throws: ``LUTError``; ``LUTError/unreadableFile(_:)`` holds the
     ///   system's own error.
     public init(contentsOf url: URL) throws {
+        try self.init(cubeData: Self.readCubeData(from: url))
+    }
+
+    /// Reads a table and its descriptive text together on the calling thread.
+    /// The strings are nonempty comments and TITLE values, in file order,
+    /// before the first numeric row. Only complete lines within the first
+    /// 16 KiB are included. The table retains none of the header text.
+    ///
+    /// - Throws: The same errors as ``init(contentsOf:)``.
+    public static func readCubeWithHeader(from url: URL) throws -> (cube: LUT, headerLines: [String]) {
+        try parse(readCubeData(from: url), includeHeader: true)
+    }
+
+    private static func readCubeData(from url: URL) throws -> Data {
         var file = url
         // A URL remembers the values it was asked for before.
         file.removeAllCachedResourceValues()
@@ -40,15 +54,13 @@ extension LUT {
         guard fileSize <= Self.maximumTextSize else {
             throw LUTError.tooLarge(byteCount: fileSize)
         }
-        let data: Data
         do {
-            data = try Data(contentsOf: url)
+            return try Data(contentsOf: url)
         } catch let error as CocoaError {
             throw LUTError.unreadableFile(error)
         } catch {
             throw LUTError.unreadableFile(CocoaError(.fileReadUnknown, userInfo: [NSUnderlyingErrorKey: error]))
         }
-        try self.init(cubeData: data)
     }
 
     /// Makes a table from the text of a `.cube` file.
@@ -69,29 +81,42 @@ extension LUT {
     ///
     /// - Throws: ``LUTError``.
     public init(cubeData: Data) throws {
+        self = try Self.parse(cubeData, includeHeader: false).cube
+    }
+
+    private static func parse(_ cubeData: Data, includeHeader: Bool) throws -> (cube: LUT, headerLines: [String]) {
         guard cubeData.count <= Self.maximumTextSize else {
             throw LUTError.tooLarge(byteCount: cubeData.count)
         }
         guard let text = String(data: cubeData, encoding: .utf8) else {
             throw LUTError.notUTF8Text
         }
-        try self.init(cubeText: text)
-    }
-
-    private init(cubeText text: String) throws {
+        let headerEnd = text.utf8.index(text.startIndex, offsetBy: includeHeader ? min(16 * 1024, cubeData.count) : 0)
+        var headerLines: [String] = []
         var dimension: Int?
         var rgbaValues: [Float] = []
 
         for rawLine in text.split(whereSeparator: \.isNewline) {
             let line = rawLine.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !line.isEmpty, !line.hasPrefix("#") else { continue }
+            guard !line.isEmpty else { continue }
+            if line.hasPrefix("#") {
+                if rgbaValues.isEmpty, rawLine.endIndex <= headerEnd {
+                    let comment = line.drop { $0 == "#" }.trimmingCharacters(in: .whitespaces)
+                    if !comment.isEmpty { headerLines.append(comment) }
+                }
+                continue
+            }
 
             let parts = line.split { $0 == " " || $0 == "\t" }.map(String.init)
             guard let first = parts.first else { continue }
 
             switch first.uppercased() {
             case "TITLE":
-                continue
+                if rgbaValues.isEmpty, rawLine.endIndex <= headerEnd {
+                    let title = line.dropFirst(5).trimmingCharacters(in: .whitespaces)
+                        .trimmingCharacters(in: CharacterSet(charactersIn: "\""))
+                    if !title.isEmpty { headerLines.append(title) }
+                }
             case "DOMAIN_MIN", "DOMAIN_MAX", "LUT_3D_INPUT_RANGE":
                 try Self.requireUnitDomain(parts, line: line)
             case "LUT_1D_SIZE", "LUT_1D_INPUT_RANGE":
@@ -128,10 +153,11 @@ extension LUT {
 
         // Unchecked: the text's own rules above decide what loads, not the
         // stricter ones for numbers.
-        self.init(
+        let cube = LUT(
             uncheckedDimension: dimension,
             rgbaFloat32: rgbaValues.withUnsafeBufferPointer { Data(buffer: $0) }
         )
+        return (cube, headerLines)
     }
 
     /// The table's input domain must be the unit cube the renderer looks up in.

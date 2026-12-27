@@ -130,6 +130,41 @@ struct CubeFileTests {
         FileManager.default.temporaryDirectory.appendingPathComponent("lut-\(UUID().uuidString).cube")
     }
 
+    @Test(arguments: ["+0.5 0 0", "-0.5 0 0", ".1 0 0", "NaN 0 0"])
+    func headerStopsAtFirstRow(row: String) throws {
+        let url = temporaryURL()
+        defer { try? FileManager.default.removeItem(at: url) }
+        let text = """
+        ## First
+        TITLE ""
+        title "夜景"
+        TITLE
+        LUT_3D_SIZE 1
+        # Last
+        \(row)
+        # Ignored
+        TITLE "Ignored"
+        """
+        try text.write(to: url, atomically: true, encoding: .utf8)
+        let result = try LUT.readCubeWithHeader(from: url)
+        #expect(result.headerLines == ["First", "夜景", "Last"])
+        #expect(result.cube.rgbaFloat32 == (try LUT(contentsOf: url)).rgbaFloat32)
+    }
+
+    @Test func headerLimitCountsBytes() throws {
+        let url = temporaryURL()
+        defer { try? FileManager.default.removeItem(at: url) }
+        let prefix = "# Keep\r\n# "
+        let padding = String(repeating: "a", count: 16 * 1024 - prefix.utf8.count - 1)
+        let text = prefix + padding + "夜\n# Too late\nLUT_3D_SIZE 1\n1 0 0"
+        try text.write(to: url, atomically: true, encoding: .utf8)
+        let result = try LUT.readCubeWithHeader(from: url)
+        #expect(result.headerLines == ["Keep"])
+        #expect(result.cube.dimension == 1)
+        try Data([0xff]).write(to: url)
+        #expect(throws: LUTError.notUTF8Text) { try LUT.readCubeWithHeader(from: url) }
+    }
+
     @Test("a file reads the same on both paths")
     func load() async throws {
         let url = temporaryURL()

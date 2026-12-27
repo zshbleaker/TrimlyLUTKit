@@ -3,6 +3,12 @@
 All notable changes to this package are described here. It follows
 [Semantic Versioning](https://semver.org).
 
+## [2.1.0] - 2026-12-27
+
+- `LUT.readCubeWithHeader(from:)` returns the table and the complete comments
+  and titles within the first 16 KiB before its first row, in file order.
+- Existing loading APIs, validation errors, colour plans and rendering are unchanged.
+
 ## [2.0.1] - 2026-12-25
 
 What the same file gives now:
@@ -91,6 +97,7 @@ The first version.
 - iOS, macOS, tvOS or visionOS 26 or later, a Swift 6.2 toolchain or later. Tests
   run on macOS only.
 
+[2.1.0]: https://github.com/zshbleaker/TrimlyLUTKit/releases/tag/2.1.0
 [2.0.0]: https://github.com/zshbleaker/TrimlyLUTKit/releases/tag/2.0.0
 [1.1.0]: https://github.com/zshbleaker/TrimlyLUTKit/releases/tag/1.1.0
 [1.0.1]: https://github.com/zshbleaker/TrimlyLUTKit/releases/tag/1.0.1
