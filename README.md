@@ -237,6 +237,11 @@ them. Check those terms before you ship a table inside an app.
 Also [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and
 [CHANGELOG.md](CHANGELOG.md).
 
+## Used in Trimly
+
+[Trimly](https://apps.apple.com/app/id6773276396) uses this library throughout,
+and the library continues to change with that app.
+
 ## License
 
 MIT, see [`LICENSE`](LICENSE).
