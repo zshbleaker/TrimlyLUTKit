@@ -25,9 +25,9 @@ public nonisolated struct LUT: Sendable {
     /// The dimensions a `.cube` text may declare. `CIColorCube` takes no larger one.
     static let dimensions = 1...128
 
-    /// The dimensions of a table made from numbers. Core Image renders one of
-    /// a single point as transparent black.
-    static let gridDimensions = 2...128
+    /// The dimensions supported for rendering and numeric construction.
+    /// Text parsing also accepts a single point for compatibility.
+    public static let gridDimensions = 2...128
 
     /// The number of grid points on each axis.
     public let dimension: Int

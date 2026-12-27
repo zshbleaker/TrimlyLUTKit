@@ -3,6 +3,11 @@
 All notable changes to this package are described here. It follows
 [Semantic Versioning](https://semver.org).
 
+## [2.1.1] - 2026-12-27
+
+Expose LUT.gridDimensions for checking parsed tables before rendering.
+Text parsing and default colour handling are unchanged.
+
 ## [2.1.0] - 2026-12-27
 
 - `LUT.readCubeWithHeader(from:)` returns the table and the complete comments

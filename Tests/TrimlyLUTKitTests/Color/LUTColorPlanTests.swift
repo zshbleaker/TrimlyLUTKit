@@ -17,6 +17,18 @@ import Testing
 
 @Suite("Colour plans")
 struct LUTColorPlanTests {
+    @Test func omittedStillSourceHasNoTaggedTransfer() throws {
+        #expect(LUT.gridDimensions == 2...128)
+        for name in [CGColorSpace.sRGB, CGColorSpace.itur_2100_HLG, CGColorSpace.itur_2100_PQ] {
+            let space = try #require(CGColorSpace(name: name))
+            let source = VideoColorInfo(colorSpace: space)
+            #expect(!LUTColorPlan(source: source, input: .cameraLog, output: .sdr).toneMapToSDR)
+        }
+        for source in [hlgSource(), pqSource()] {
+            #expect(LUTColorPlan(source: source, input: .cameraLog, output: .sdr).toneMapToSDR)
+        }
+    }
+
     private func sdrSource() -> VideoColorInfo {
         VideoColorInfo(range: .sdr, primaries: nil, transferFunction: nil, yCbCrMatrix: nil)
     }
